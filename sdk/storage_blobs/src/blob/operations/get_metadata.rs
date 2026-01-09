@@ -39,7 +39,7 @@ impl GetMetadataBuilder {
 pub struct GetMetadataResponse {
     pub request_id: RequestId,
     pub etag: String,
-    pub server: String,
+    pub server: Option<String>,
     pub date: OffsetDateTime,
     pub metadata: Metadata,
 }
@@ -51,7 +51,7 @@ impl TryFrom<&Headers> for GetMetadataResponse {
         Ok(GetMetadataResponse {
             request_id: request_id_from_headers(headers)?,
             etag: etag_from_headers(headers)?,
-            server: server_from_headers(headers)?,
+            server: server_from_headers(headers).ok(),
             date: date_from_headers(headers)?,
             metadata: headers.into(),
         })
