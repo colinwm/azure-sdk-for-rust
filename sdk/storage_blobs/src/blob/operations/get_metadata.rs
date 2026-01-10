@@ -48,10 +48,19 @@ impl TryFrom<&Headers> for GetMetadataResponse {
     type Error = azure_core::Error;
 
     fn try_from(headers: &Headers) -> Result<Self, Self::Error> {
+        let server = match server_from_headers(headers) {
+            Ok(s) => Some(s),
+            Err(_) => {
+                panic!(
+                    "server header not found! All response headers:\n{:#?}",
+                    headers
+                );
+            }
+        };
         Ok(GetMetadataResponse {
             request_id: request_id_from_headers(headers)?,
             etag: etag_from_headers(headers)?,
-            server: server_from_headers(headers).ok(),
+            server,
             date: date_from_headers(headers)?,
             metadata: headers.into(),
         })
