@@ -79,7 +79,7 @@ impl SetPropertiesBuilder {
 pub struct SetPropertiesResponse {
     pub request_id: RequestId,
     pub etag: String,
-    pub server: String,
+    pub server: Option<String>,
     pub date: OffsetDateTime,
 }
 
@@ -90,7 +90,7 @@ impl TryFrom<&Headers> for SetPropertiesResponse {
         Ok(SetPropertiesResponse {
             request_id: request_id_from_headers(headers)?,
             etag: etag_from_headers(headers)?,
-            server: server_from_headers(headers)?,
+            server: server_from_headers(headers).ok(),
             date: date_from_headers(headers)?,
         })
     }
