@@ -51,10 +51,11 @@ impl TryFrom<&Headers> for GetMetadataResponse {
         let server = match server_from_headers(headers) {
             Ok(s) => Some(s),
             Err(_) => {
-                panic!(
-                    "server header not found! All response headers:\n{:#?}",
-                    headers
-                );
+                let mut header_dump = String::from("server header not found! All response headers:\n");
+                for (name, value) in headers.iter() {
+                    header_dump.push_str(&format!("  {}: {}\n", name.as_str(), value.as_str()));
+                }
+                panic!("{}", header_dump);
             }
         };
         Ok(GetMetadataResponse {
